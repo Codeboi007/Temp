@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Eid al-Fitr</title>
+  <meta name="description" content="Premium Eid Greeting Website" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+
+  <audio id="takbirAudio" src="Taker.mp3" preload="auto" loop></audio>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-box">
+      <div class="loader-moon"></div>
+      <h2>Eid Mubarak ✨</h2>
+      <p>Premium Experience by Shreyas Katti</p>
+    </div>
+  </div>
+
+  <!-- Welcome Popup -->
+  <div class="welcome-popup" id="welcomePopup">
+    <div class="welcome-card">
+      <div class="welcome-glow"></div>
+      <p class="popup-badge">🌙 Blessed Eid al-Fitr</p>
+      <h2>Welcome</h2>
+      <p class="popup-text">
+        Enter your name to receive a personalized greeting, then enter to enjoy the site.
+      </p>
+
+      <input type="text" id="popupNameInput" placeholder="Enter your name here..." />
+      <div class="popup-actions">
+        <button id="startExperienceBtn">Start Experience ✨</button>
+      </div>
+
+      <p class="popup-note">By Shreyas Katti</p>
+    </div>
+  </div>
+
+  <div class="autoplay-hint hidden" id="autoplayHint">
+    Press the enter button to play the takbir 🎵
+  </div>
+
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="lantern lantern-1"></div>
+  <div class="lantern lantern-2"></div>
+  <div class="lantern lantern-3"></div>
+
+  <header class="topbar">
+    <div class="brand">🌙 Eid Mubarak</div>
+
+    <nav class="nav">
+      <a href="#hero">Home</a>
+      <a href="#cards">Greetings</a>
+      <a href="#duas">Prayers</a>
+    </nav>
+
+    <div class="creator">By Shreyas Katti</div>
+  </header>
+
+  <main id="hero" class="hero">
+    <div class="moon"></div>
+
+    <div class="stars">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span>
+    </div>
+
+    <section class="hero-card">
+      <div class="hero-topline">✨ Occasion of Eid al-Fitr ✨</div>
+
+      <div class="royal-name-wrap" id="royalNameWrap">
+        <div class="royal-name" id="royalName">Our Honored Guest</div>
+      </div>
+
+      <h1 class="hero-title">
+        Eid Mubarak
+        <span id="typingText"></span>
+      </h1>
+
+      <p class="hero-subtitle">
+        May Allah accept our and your good deeds, and make this Eid full of light, joy, and peace for you,
+        and may you always be well every year.
+      </p>
+
+      <div class="name-box">
+        <input type="text" id="visitorName" placeholder="Enter your name..." />
+        <button id="generateBtn">Generate Greeting with My Name</button>
+      </div>
+
+      <div class="greeting-box" id="captureCard">
+        <h2>Special Greeting 💛</h2>
+        <p id="personalGreeting">
+          Wishing you well every year, a happy Eid full of joy, sustenance, and comfort.
+        </p>
+      </div>
+
+      <div class="action-grid">
+        <button class="action-btn" id="copyBtn">Copy Greeting</button>
+        <button class="action-btn" id="shareBtn">Share</button>
+        <button class="action-btn" id="whatsappBtn">WhatsApp</button>
+        <button class="action-btn" id="randomBtn">Random</button>
+        <button class="action-btn" id="saveImageBtn">Save PNG</button>
+        <button class="action-btn gold" id="audioBtn">Stop Audio</button>
+      </div>
+    </section>
+  </main>
+
+  
+
+  <section id="cards" class="section">
+    <div class="section-head">
+      <span><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
+      <h2>Ready-made Greeting Cards</h2>
+    </div>
+
+    <div class="cards-grid">
+      <article class="mini-card">
+        <h3>For Friends</h3>
+        <p>Eid Mubarak dear friends, may your days be filled with happiness, success, and lasting joy.</p>
+        <button class="card-copy" data-text="Eid Mubarak dear friends, may your days be filled with happiness, success, and lasting joy.">Copy</button>
+      </article>
+
+      <article class="mini-card">
+        <h3>For Family</h3>
+        <p>To my dear family, happy Eid, may it return to us with health, blessings, and love.</p>
+        <button class="card-copy" data-text="To my dear family, happy Eid, may it return to us with health, blessings, and love.">Copy</button>
+      </article>
+
+      <article class="mini-card">
+        <h3>For Loved Ones</h3>
+        <p>Happy Eid to those who live in the heart, may Allah grant you joy, light, and peace.</p>
+        <button class="card-copy" data-text="Happy Eid to those who live in the heart, may Allah grant you joy, light, and peace.">Copy</button>
+      </article>
+
+      <article class="mini-card">
+        <h3>For Colleagues</h3>
+        <p>Wishing you a blessed Eid and continued success and achievement in your lives and work.</p>
+        <button class="card-copy" data-text="Wishing you a blessed Eid and continued success and achievement in your lives and work.">Copy</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="duas" class="section">
+    <div class="section-head">
+      <span><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C10.9 2 10 2.9 10 4V6H8V4C8 1.79 9.79 0 12 0S16 1.79 16 4V6H14V4C14 2.9 13.1 2 12 2ZM4 8V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V8H4ZM6 10H18V20H6V10Z"/></svg></span>
+      <h2>Eid Prayers</h2>
+    </div>
+
+    <div class="dua-grid">
+      <div class="dua-card">
+        <p>O Allah, make this Eid a joy for every heart, relief for every distressed person, and healing for every sick one.</p>
+      </div>
+      <div class="dua-card">
+        <p>O Allah, accept from us and them fasting, prayers, and good deeds, and grant us a blessed Eid.</p>
+      </div>
+      <div class="dua-card">
+        <p>O Allah, grant us and them peace, contentment, and open for us the doors of goodness, mercy, and provision.</p>
+      </div>
+      <div class="dua-card">
+        <p>O Lord, make our coming days more beautiful, and fill our homes with light, love, and blessings this Eid.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section signature-wrap">
+    <div class="signature-card">
+      <h2>Premium Eid Greeting Experience</h2>
+      <p>
+        An elegant and festive Eid website designed to give every visitor a premium feeling
+        with personalized greetings and beautiful visual touches.
+      </p>
+      <div class="signature-name">By Shreyas Katti</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Happy Eid to you and your loved ones 🤍</p>
+    <p>Designed with love by <span>Shreyas Katti</span></p>
+  </footer>
+
+  <script src="script.js"></script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8RMS2L352Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8RMS2L352Z');
+</script>
+</body>
+</html>
